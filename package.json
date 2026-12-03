@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@dotenvx/dotenvx": "^2.38.2",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "aws-cdk": "^2.1149.0",
     "esbuild": "^0.28.2",
     "oxfmt": "^0.80.0",
@@ -27,8 +27,8 @@
     "oxlint-plugin-awscdk": "^1.0.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.278.0",
@@ -38,12 +38,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.25.1",
+      "version": "12.26.0",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "^26.14.0",
+      "version": "^26.13.1",
       "onFail": "download"
     }
   }
