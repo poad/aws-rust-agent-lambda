@@ -30,9 +30,10 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        fetch-depth: 1
 
-    - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-      name: Install pnpm
+    - name: Install pnpm
+      uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
 
     - name: Install global dependencies
       run: pnpm add -g esbuild@latest
@@ -45,4 +46,5 @@ jobs:
         aws-region: ${{ env.AWS_REGION }}
 
     - name: deploy
-      run: pnx aws-cdk@latest deploy --require-approval=never
+      working-directory: backend
+      run: pnpm exec cdk deploy --require-approval=never

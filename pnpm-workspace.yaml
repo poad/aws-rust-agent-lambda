@@ -1,5 +1,8 @@
 packages:
   - .
+  - backend
+  - backend/function
+  - frontend
 
 allowBuilds:
   esbuild: false
@@ -8,6 +11,11 @@ allowBuilds:
 minimumReleaseAge: 10080 # 7 days in minutes
 minimumReleaseAgeExclude:
   - pnpm@12.26.0
+  - solid-js
+  - '@solidjs/*'
+  - filesystem-routing
+  - '@kobalte/core@2.1.0'
+  - marked@18.4.1
 
 overrides:
   semver: '>=7'
