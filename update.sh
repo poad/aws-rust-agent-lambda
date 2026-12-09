@@ -26,7 +26,7 @@ if ! (pnpm self-update && pnpm clean --lockfile && pnpm up -r --include-github-a
   exit 1
 fi
 
-cd "${CURRENT}/lambda" || exit
+cd "${CURRENT}/backend/lambda" || exit
 result=$?
 if [ $result -ne 0 ]; then
   cd "${CUR}" || exit
