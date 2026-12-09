@@ -1,0 +1,16 @@
+{
+  "name": "@cloudfront-cdn-template/function",
+  "version": "0.1.0",
+  "bin": "bin/cloudfront-cdn-template.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "lint": "oxfmt --check && oxlint",
+    "lint-fix": "oxfmt && oxlint --fix"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.80.0",
+    "oxlint": "~1.92.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -6,34 +6,11 @@
   },
   "type": "module",
   "scripts": {
-    "build": "tsc && cd lambda && cargo build",
-    "clean": "tsc --build --clean && cd lambda && cargo clean",
-    "watch": "tsc -w",
-    "test": "jest",
-    "cdk": "cdk",
-    "lint": "oxlint .",
-    "lint-fix": "oxlint . --fix",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
-    "postupdate": "cd lambda && cargo update"
-  },
-  "devDependencies": {
-    "@dotenvx/dotenvx": "^2.38.2",
-    "@types/node": "^26.6.11",
-    "aws-cdk": "^2.1149.0",
-    "esbuild": "^0.28.2",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
-    "oxlint-plugin-awscdk": "^1.0.4",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2"
-  },
-  "dependencies": {
-    "aws-cdk-lib": "^2.278.0",
-    "cargo-lambda-cdk": "^0.0.36",
-    "constructs": "^10.8.1"
+    "build": "pnpm run -r --if-present build",
+    "clean:build": "pnpm run -r --if-present clean",
+    "test": "pnpm run -r --if-present test",
+    "lint": "pnpm run -r --if-present lint",
+    "lint-fix": "pnpm run -r --if-present lint-fix"
   },
   "devEngines": {
     "packageManager": {
