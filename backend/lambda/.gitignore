@@ -1,1 +1,6 @@
 target
+.cargo
+.DS_Store
+
+.pnpm/crates
+!.pnpm/crates/config.toml

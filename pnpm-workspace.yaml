@@ -3,10 +3,17 @@ packages:
   - backend
   - backend/function
   - frontend
+  - backend/lambda
 
 allowBuilds:
   esbuild: false
   unrs-resolver: false
+
+cargo:
+  enabled: true
+registries:
+  https://index.crates.io/:
+    ecosystem: cargo
 
 minimumReleaseAge: 10080 # 7 days in minutes
 minimumReleaseAgeExclude:

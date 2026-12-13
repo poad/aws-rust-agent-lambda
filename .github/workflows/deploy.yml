@@ -34,9 +34,41 @@ jobs:
 
     - name: Install pnpm
       uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      with:
+        install: false
 
     - name: Install global dependencies
       run: pnpm add -g esbuild@latest
+
+    - name: Restore pnpm cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.local/share/pnpm/store
+          backend/lambda/.pnpm/crates
+        key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml', 'backend/lambda/package.json') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-
+
+    - name: Install dependencies
+      run: pnpm install -r --no-frozen-lockfile
+
+    - name: Install cargo-lambda
+      run: |
+        rustup update stable
+        rustup default stable
+        rustup target add aarch64-unknown-linux-gnu
+        pip3 install --user --break-system-packages cargo-lambda
+        cargo lambda --version
+
+    - name: Save pnpm cache
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.local/share/pnpm/store
+          backend/lambda/.pnpm/crates
+        key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml', 'backend/lambda/package.json') }}
+      continue-on-error: true
 
     - name: Configure AWS Credentials
       uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
@@ -47,4 +79,6 @@ jobs:
 
     - name: deploy
       working-directory: backend
+      env:
+        PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
       run: pnpm exec cdk deploy --require-approval=never
