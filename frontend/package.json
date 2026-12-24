@@ -20,7 +20,7 @@
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.6",
     "marked": "^18.4.2",
-    "sanitize-html": "^2.18.2",
+    "sanitize-html": "^2.19.0",
     "solid-icons": "^2.0.0",
     "solid-js": "^2.0.6"
   },
